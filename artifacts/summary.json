@@ -1,0 +1,82 @@
+[
+  {
+    "mode": "monitor",
+    "scenario": "normal",
+    "runs": 3,
+    "successes": 3,
+    "alerts": 0,
+    "suricata_events": 13,
+    "mean_detection_seconds": null,
+    "mean_open_ports": 0.0
+  },
+  {
+    "mode": "monitor",
+    "scenario": "brute_force",
+    "runs": 3,
+    "successes": 3,
+    "alerts": 3,
+    "suricata_events": 29,
+    "mean_detection_seconds": 0.5389359792073568,
+    "mean_open_ports": 0.0
+  },
+  {
+    "mode": "monitor",
+    "scenario": "sqli",
+    "runs": 3,
+    "successes": 3,
+    "alerts": 3,
+    "suricata_events": 6,
+    "mean_detection_seconds": 0.007444938023885091,
+    "mean_open_ports": 0.0
+  },
+  {
+    "mode": "monitor",
+    "scenario": "port_scan",
+    "runs": 3,
+    "successes": 3,
+    "alerts": 3,
+    "suricata_events": 61,
+    "mean_detection_seconds": 1.045702854792277,
+    "mean_open_ports": 20.0
+  },
+  {
+    "mode": "protect",
+    "scenario": "normal",
+    "runs": 3,
+    "successes": 3,
+    "alerts": 0,
+    "suricata_events": 13,
+    "mean_detection_seconds": null,
+    "mean_open_ports": 0.0
+  },
+  {
+    "mode": "protect",
+    "scenario": "brute_force",
+    "runs": 3,
+    "successes": 0,
+    "alerts": 3,
+    "suricata_events": 29,
+    "mean_detection_seconds": 0.5441703796386719,
+    "mean_open_ports": 0.0
+  },
+  {
+    "mode": "protect",
+    "scenario": "sqli",
+    "runs": 3,
+    "successes": 0,
+    "alerts": 3,
+    "suricata_events": 6,
+    "mean_detection_seconds": 0.008214791615804037,
+    "mean_open_ports": 0.0
+  },
+  {
+    "mode": "protect",
+    "scenario": "port_scan",
+    "runs": 3,
+    "successes": 0,
+    "alerts": 3,
+    "suricata_events": 61,
+    "mean_detection_seconds": 1.0413169860839844,
+    "mean_open_ports": 5.0
+  }
+]

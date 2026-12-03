@@ -1,0 +1,36 @@
+name: cybersentinel
+services:
+  lab:
+    build: .
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    volumes:
+      - ./artifacts:/app/artifacts
+    networks:
+      - isolated
+    init: true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    stop_grace_period: 15s
+  dashboard:
+    image: cybersentinel-lab
+    command: ["python", "-m", "lab.proxy"]
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      lab:
+        condition: service_healthy
+    cap_drop: [ALL]
+    read_only: true
+    networks:
+      - isolated
+      - dashboard
+    init: true
+networks:
+  isolated:
+    internal: true
+  dashboard: {}

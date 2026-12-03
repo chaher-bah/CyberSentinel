@@ -1,0 +1,9 @@
+.git
+.venv
+**/__pycache__
+artifacts
+reports
+*.zip
+
+*.pptx
+requirements-resolved.txt

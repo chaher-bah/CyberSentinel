@@ -1,0 +1,135 @@
+<!doctype html><html lang='fr'><meta charset='utf-8'><title>Rapport CyberSentinel</title><style>body{max-width:980px;margin:48px auto;padding:0 30px;font:16px/1.6 system-ui;color:#182333}h1,h2,h3{line-height:1.2}h2{margin-top:40px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:10px;border:1px solid #ccd3dd;text-align:left}th{background:#edf2f7}img{width:100%}@media print{body{margin:0;font-size:11pt}h2,h3{break-after:avoid}tr{break-inside:avoid}}</style><h1>CyberSentinel — Rapport expérimental</h1>
+<h2>1 Introduction</h2>
+<p>CyberSentinel est un prototype pédagogique XDR en Python. Il associe les journaux d'une application Flask, la télémétrie réseau réelle de Suricata, un modèle de Machine Learning et des contre-mesures. Le périmètre comprend la force brute, l'injection SQL et le scan de ports.</p>
+<h2>2 Problématique</h2>
+<p>Comment détecter plusieurs attaques à partir de sources complémentaires et limiter leur effet dans un environnement contrôlé ? Les alertes doivent être reliées à des preuves et les performances mesurées séparément pour la classification et pour la protection.</p>
+<h2>3 Objectifs</h2>
+<p>Simuler trois attaques par du code Python fonctionnel ; constituer des données documentées ; comparer Decision Tree et Random Forest ; intégrer le modèle retenu ; développer une réponse fonctionnelle ; fournir une démonstration reproductible.</p>
+<h2>4 Architecture et implémentation</h2>
+<p>Un conteneur Linux contient une cible Flask sur 127.0.0.1:8765, vingt ports TCP de démonstration, Suricata sur l'interface lo, un moteur Python et Streamlit. Un second conteneur sert de relais à destination fixe vers Streamlit ; seul ce tableau de bord est publié sur 127.0.0.1:8501 de l'hôte. Les simulations sont limitées à des destinations et ports fixes. Le réseau Docker d'exécution est interne.</p>
+<p>Les sources 127.0.0.2 à 127.0.0.6 représentent uniquement des acteurs fictifs dans le conteneur. Aucun mot de passe réel ni aucune donnée privée n'est utilisé. Les droits NET_RAW et NET_ADMIN permettent respectivement la capture et le filtrage dans ce conteneur ; le pare-feu Windows n'est pas modifié.</p>
+<h3>Attaques et contre-mesures</h3>
+<p>La force brute teste un petit dictionnaire incluant le mot de passe public de démonstration. La protection bloque la source dans l'application. L'injection SQL tente d'obtenir PRIVATE_LAB_DOCUMENT : le mode monitor comporte volontairement une requête vulnérable ; le mode protect utilise des paramètres SQL et le filtrage. Le scan teste vingt ports réellement ouverts ; une règle iptables bloque les connexions suivantes de la source après détection. Les ports déjà découverts restent connus.</p>
+<h3>Suricata et corrélation</h3>
+<p>Suricata produit eve.json avec des observations SYN, des alertes HTTP et des statistiques. Une observation SYN n'est pas à elle seule une preuve d'attaque : Python compte les ports distincts. La règle réseau de connexions répétées observe la fréquence, tandis que l'application connaît les échecs d'authentification. La corrélation regroupe les preuves par source et étape expérimentale. Ce mécanisme simple constitue un prototype, pas un XDR d'entreprise.</p>
+<h3>Dataset et modèles</h3>
+<p>Le dataset contient 1200 fenêtres synthétiques générées à partir d'événements de laboratoire simulés, réparties en quatre classes. Il ne s'agit pas de captures de production ni d'un dataset CIC. Les fichiers synthetic_sessions.jsonl et dataset.csv permettent de retrouver les événements et les variables. Les campagnes sont séparées entre entraînement, validation et test : {'train': 720, 'test': 240, 'validation': 240}. La même fonction extrait les variables à l'entraînement et en ligne. Les étiquettes, les identifiants de campagne, les IP et les signatures Suricata sont exclus des entrées du modèle.</p>
+<p>Le choix du modèle utilise uniquement le macro-F1 de validation, puis le taux de fausses alertes en cas d'égalité. Le test est réservé à l'évaluation finale. Modèle retenu : <strong>DecisionTree</strong>. Les hyperparamètres sont fixes dans lab/training.py ; aucune optimisation sur le test n'est effectuée.</p>
+<table>
+<thead>
+<tr>
+<th>Modèle</th>
+<th style="text-align:right">F1 validation</th>
+<th style="text-align:right">F1 test</th>
+<th style="text-align:right">Faux positifs test</th>
+<th style="text-align:right">ms par fenêtre en lot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DecisionTree</td>
+<td style="text-align:right">1.000</td>
+<td style="text-align:right">0.996</td>
+<td style="text-align:right">1.7%</td>
+<td style="text-align:right">0.005</td>
+</tr>
+<tr>
+<td>RandomForest</td>
+<td style="text-align:right">1.000</td>
+<td style="text-align:right">0.996</td>
+<td style="text-align:right">1.7%</td>
+<td style="text-align:right">0.235</td>
+</tr>
+</tbody>
+</table>
+<p>Référence à règles : macro-F1 test 0.892, taux de faux positifs 3.3%. Les matrices de confusion et les mesures par classe sont dans ml_results.json. Le temps en lot ne représente pas la latence totale de détection ; les mesures en ligne figurent dans predictions.jsonl.</p>
+<h3>Résultats des expériences réelles</h3>
+<p>Chaque scénario est exécuté 3 fois par mode. Les échanges HTTP et TCP sont réels et Suricata les capture pendant l'expérience. Pour normal, « réussite » signifie que les requêtes légitimes passent ; pour les attaques, cela signifie que l'objectif du simulateur a été atteint. Une réussite du scan signifie que les vingt ports ont été découverts.</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Scénario</th>
+<th style="text-align:right">Réussites</th>
+<th style="text-align:right">Alertes</th>
+<th style="text-align:right">Événements Suricata</th>
+<th style="text-align:right">Ports ouverts moyens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>monitor</td>
+<td>normal</td>
+<td style="text-align:right">3/3</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">0.0</td>
+</tr>
+<tr>
+<td>monitor</td>
+<td>brute_force</td>
+<td style="text-align:right">3/3</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">29</td>
+<td style="text-align:right">0.0</td>
+</tr>
+<tr>
+<td>monitor</td>
+<td>sqli</td>
+<td style="text-align:right">3/3</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">0.0</td>
+</tr>
+<tr>
+<td>monitor</td>
+<td>port_scan</td>
+<td style="text-align:right">3/3</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">61</td>
+<td style="text-align:right">20.0</td>
+</tr>
+<tr>
+<td>protect</td>
+<td>normal</td>
+<td style="text-align:right">3/3</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">0.0</td>
+</tr>
+<tr>
+<td>protect</td>
+<td>brute_force</td>
+<td style="text-align:right">0/3</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">29</td>
+<td style="text-align:right">0.0</td>
+</tr>
+<tr>
+<td>protect</td>
+<td>sqli</td>
+<td style="text-align:right">0/3</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">0.0</td>
+</tr>
+<tr>
+<td>protect</td>
+<td>port_scan</td>
+<td style="text-align:right">0/3</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">61</td>
+<td style="text-align:right">5.0</td>
+</tr>
+</tbody>
+</table>
+<p>Les critères automatiques de validation donnent : {&quot;monitor_attacks_succeed&quot;: true, &quot;protected_attacks_contained&quot;: true, &quot;legitimate_requests_pass&quot;: true, &quot;real_suricata_telemetry&quot;: true, &quot;firewall_response_executed&quot;: true, &quot;no_response_errors&quot;: true, &quot;correlated_network_and_application&quot;: true, &quot;three_threats_in_correlated_incident&quot;: true, &quot;no_capture_packet_drops&quot;: true}. Les délais de première alerte sont dans summary.json. Le mode protect combine IA, règles et corrections du code : la réduction des attaques ne peut pas être attribuée à l'IA seule.</p>
+<h2>5 Conclusion et limites</h2>
+<p>Les résultats ci-dessus proviennent des fichiers produits par cette exécution. Les scores du dataset synthétique décrivent la distribution du générateur et ne prouvent pas une généralisation à Internet. Le petit nombre d'expériences ne suffit pas à estimer un taux de faux positifs en production. Les scénarios d'injection et de scan sont volontairement bornés. La capture HTTP est en clair dans le laboratoire ; une généralisation au HTTPS nécessiterait d'autres sources de télémétrie. Le système ne revendique aucune détection garantie des zero-days.</p>
+<h2>6 Perspectives</h2>
+<p>Ajouter des captures provenant d'un laboratoire indépendant, varier les profils normaux, évaluer des attaques lentes et des variantes non vues, enrichir la corrélation temporelle et séparer la cible, le capteur et le moteur sur plusieurs machines virtuelles. Une ablation IA seule / règles seules / hybride permettra d'isoler l'apport du modèle.</p>
+<h2>Reproduction et livrables</h2>
+<p>Lancer docker compose up --build -d, ouvrir http://127.0.0.1:8501 et attendre la fin de l'évaluation automatique. Pour relancer : docker compose exec -T lab python -m lab.control evaluate. Les résultats sont dans artifacts. Le guide README détaille les commandes, les fichiers et le déroulé de soutenance. Chaque membre doit pouvoir expliquer la simulation, les variables, le choix du modèle et les contre-mesures.</p>
+<p>Versions mesurées : {&quot;python&quot;: &quot;3.12.16&quot;, &quot;suricata&quot;: &quot;This is Suricata version 7.0.10 RELEASE&quot;, &quot;scikit-learn&quot;: &quot;1.5.2&quot;, &quot;Flask&quot;: &quot;3.0.3&quot;, &quot;streamlit&quot;: &quot;1.41.1&quot;, &quot;numpy&quot;: &quot;2.1.3&quot;, &quot;pandas&quot;: &quot;2.2.3&quot;}.</p>
+<p>Sources : documentation Suricata EVE JSON (https://docs.suricata.io/en/latest/output/eve/eve-json-output.html), seuils Suricata (https://docs.suricata.io/en/latest/rules/thresholding.html), GroupShuffleSplit scikit-learn (https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupShuffleSplit.html), prévention SQL OWASP (https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html).</p>
+<h2>Comparaison et matrice de confusion</h2><img src='ml_comparison.png' alt='Résultats ML mesurés'></html>

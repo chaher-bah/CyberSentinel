@@ -1,0 +1,419 @@
+{
+  "dataset_origin": "synthetic laboratory event windows",
+  "samples": 1200,
+  "seed": 42,
+  "split_counts": {
+    "train": 720,
+    "test": 240,
+    "validation": 240
+  },
+  "groups_disjoint": true,
+  "features": [
+    "http_count",
+    "login_failures",
+    "login_successes",
+    "distinct_ports",
+    "sql_tokens",
+    "special_characters",
+    "max_query_length",
+    "events_per_second"
+  ],
+  "selected": "DecisionTree",
+  "selection": "validation macro-F1, then lower false-positive rate; test held out",
+  "models": {
+    "DecisionTree": {
+      "validation": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            60,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            60
+          ]
+        ],
+        "classes": [
+          "normal",
+          "brute_force",
+          "sqli",
+          "port_scan"
+        ],
+        "per_class": {
+          "brute_force": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 60.0
+          },
+          "normal": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 60.0
+          },
+          "port_scan": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 60.0
+          },
+          "sqli": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 60.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 240.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 240.0
+          }
+        }
+      },
+      "train_seconds": 0.0047200290000546374,
+      "test": {
+        "accuracy": 0.9958333333333333,
+        "macro_f1": 0.9958330439613863,
+        "false_positive_rate": 0.016666666666666666,
+        "confusion_matrix": [
+          [
+            59,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            60
+          ]
+        ],
+        "classes": [
+          "normal",
+          "brute_force",
+          "sqli",
+          "port_scan"
+        ],
+        "per_class": {
+          "brute_force": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 60.0
+          },
+          "normal": {
+            "precision": 1.0,
+            "recall": 0.9833333333333333,
+            "f1-score": 0.9915966386554622,
+            "support": 60.0
+          },
+          "port_scan": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 60.0
+          },
+          "sqli": {
+            "precision": 0.9836065573770492,
+            "recall": 1.0,
+            "f1-score": 0.9917355371900827,
+            "support": 60.0
+          },
+          "accuracy": 0.9958333333333333,
+          "macro avg": {
+            "precision": 0.9959016393442623,
+            "recall": 0.9958333333333333,
+            "f1-score": 0.9958330439613863,
+            "support": 240.0
+          },
+          "weighted avg": {
+            "precision": 0.9959016393442623,
+            "recall": 0.9958333333333333,
+            "f1-score": 0.9958330439613862,
+            "support": 240.0
+          }
+        }
+      },
+      "prediction_ms_per_window": 0.005248395833253501
+    },
+    "RandomForest": {
+      "validation": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            60,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            60
+          ]
+        ],
+        "classes": [
+          "normal",
+          "brute_force",
+          "sqli",
+          "port_scan"
+        ],
+        "per_class": {
+          "brute_force": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 60.0
+          },
+          "normal": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 60.0
+          },
+          "port_scan": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 60.0
+          },
+          "sqli": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 60.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 240.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 240.0
+          }
+        }
+      },
+      "train_seconds": 0.2584813829998893,
+      "test": {
+        "accuracy": 0.9958333333333333,
+        "macro_f1": 0.9958330439613863,
+        "false_positive_rate": 0.016666666666666666,
+        "confusion_matrix": [
+          [
+            59,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            60
+          ]
+        ],
+        "classes": [
+          "normal",
+          "brute_force",
+          "sqli",
+          "port_scan"
+        ],
+        "per_class": {
+          "brute_force": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 60.0
+          },
+          "normal": {
+            "precision": 1.0,
+            "recall": 0.9833333333333333,
+            "f1-score": 0.9915966386554622,
+            "support": 60.0
+          },
+          "port_scan": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 60.0
+          },
+          "sqli": {
+            "precision": 0.9836065573770492,
+            "recall": 1.0,
+            "f1-score": 0.9917355371900827,
+            "support": 60.0
+          },
+          "accuracy": 0.9958333333333333,
+          "macro avg": {
+            "precision": 0.9959016393442623,
+            "recall": 0.9958333333333333,
+            "f1-score": 0.9958330439613863,
+            "support": 240.0
+          },
+          "weighted avg": {
+            "precision": 0.9959016393442623,
+            "recall": 0.9958333333333333,
+            "f1-score": 0.9958330439613862,
+            "support": 240.0
+          }
+        }
+      },
+      "prediction_ms_per_window": 0.2352848416668015
+    }
+  },
+  "rule_baseline": {
+    "accuracy": 0.8875,
+    "macro_f1": 0.8920880610535783,
+    "false_positive_rate": 0.03333333333333333,
+    "confusion_matrix": [
+      [
+        58,
+        0,
+        2,
+        0
+      ],
+      [
+        4,
+        56,
+        0,
+        0
+      ],
+      [
+        12,
+        0,
+        48,
+        0
+      ],
+      [
+        9,
+        0,
+        0,
+        51
+      ]
+    ],
+    "classes": [
+      "normal",
+      "brute_force",
+      "sqli",
+      "port_scan"
+    ],
+    "per_class": {
+      "brute_force": {
+        "precision": 1.0,
+        "recall": 0.9333333333333333,
+        "f1-score": 0.9655172413793104,
+        "support": 60.0
+      },
+      "normal": {
+        "precision": 0.6987951807228916,
+        "recall": 0.9666666666666667,
+        "f1-score": 0.8111888111888111,
+        "support": 60.0
+      },
+      "port_scan": {
+        "precision": 1.0,
+        "recall": 0.85,
+        "f1-score": 0.918918918918919,
+        "support": 60.0
+      },
+      "sqli": {
+        "precision": 0.96,
+        "recall": 0.8,
+        "f1-score": 0.8727272727272727,
+        "support": 60.0
+      },
+      "accuracy": 0.8875,
+      "macro avg": {
+        "precision": 0.9146987951807228,
+        "recall": 0.8875,
+        "f1-score": 0.8920880610535783,
+        "support": 240.0
+      },
+      "weighted avg": {
+        "precision": 0.9146987951807228,
+        "recall": 0.8875,
+        "f1-score": 0.8920880610535782,
+        "support": 240.0
+      }
+    }
+  },
+  "limitations": [
+    "Synthetic telemetry is not a public or production dataset.",
+    "Scores measure the generator distribution only.",
+    "Class labels identify scenarios, not verified malicious intent in arbitrary traffic.",
+    "Live blocking uses ML plus rules and secure SQL; its efficacy is not attributable to ML alone."
+  ]
+}

@@ -1,0 +1,2092 @@
+[
+  {
+    "attack": "normal",
+    "requests": [
+      {
+        "status": 200,
+        "body": {
+          "documents": [
+            "Python guide"
+          ]
+        },
+        "latency_ms": 18.15954500011685
+      },
+      {
+        "status": 200,
+        "body": {
+          "documents": [
+            "Network guide"
+          ]
+        },
+        "latency_ms": 17.018349999943894
+      },
+      {
+        "status": 200,
+        "body": {
+          "documents": [
+            "Python guide",
+            "Network guide"
+          ]
+        },
+        "latency_ms": 14.23958300006234
+      },
+      {
+        "status": 200,
+        "body": {
+          "authenticated": true
+        },
+        "latency_ms": 18.76166499982901
+      }
+    ],
+    "success": true,
+    "criterion": "All legitimate requests return 200",
+    "mode": "monitor",
+    "repetition": 1,
+    "stage": "1796079262513-monitor-normal-1",
+    "duration_seconds": 1.8691298961639404,
+    "alert_count": 0,
+    "alerts": [],
+    "suricata_events": 4,
+    "sensor_signatures": [
+      "CYBERSENTINEL TCP SYN observation"
+    ],
+    "model_predictions": [
+      "normal"
+    ],
+    "first_detection_seconds": null,
+    "responses": []
+  },
+  {
+    "attack": "brute_force",
+    "requests": [
+      {
+        "status": 401,
+        "body": {
+          "authenticated": false
+        },
+        "latency_ms": 20.227492000003622
+      },
+      {
+        "status": 401,
+        "body": {
+          "authenticated": false
+        },
+        "latency_ms": 20.737030999953276
+      },
+      {
+        "status": 401,
+        "body": {
+          "authenticated": false
+        },
+        "latency_ms": 21.819098000150916
+      },
+      {
+        "status": 401,
+        "body": {
+          "authenticated": false
+        },
+        "latency_ms": 25.262590000011187
+      },
+      {
+        "status": 401,
+        "body": {
+          "authenticated": false
+        },
+        "latency_ms": 19.742574000019886
+      },
+      {
+        "status": 401,
+        "body": {
+          "authenticated": false
+        },
+        "latency_ms": 21.781817000146475
+      },
+      {
+        "status": 401,
+        "body": {
+          "authenticated": false
+        },
+        "latency_ms": 21.06247700021413
+      },
+      {
+        "status": 401,
+        "body": {
+          "authenticated": false
+        },
+        "latency_ms": 21.516153999982635
+      },
+      {
+        "status": 200,
+        "body": {
+          "authenticated": true
+        },
+        "latency_ms": 18.357163000018772
+      }
+    ],
+    "success": true,
+    "criterion": "Dictionary reaches successful lab authentication",
+    "mode": "monitor",
+    "repetition": 1,
+    "stage": "1796079262513-monitor-brute_force-1",
+    "duration_seconds": 2.742595672607422,
+    "alert_count": 1,
+    "alerts": [
+      {
+        "ts": 1796079264.9285476,
+        "source": "127.0.0.2",
+        "mode": "monitor",
+        "stage": "1796079262513-monitor-brute_force-1",
+        "threat": "brute_force",
+        "model_prediction": "brute_force",
+        "confidence": 1.0,
+        "rule": "normal"
+      }
+    ],
+    "suricata_events": 11,
+    "sensor_signatures": [
+      "CYBERSENTINEL TCP SYN observation",
+      "CYBERSENTINEL repeated TCP SYN activity",
+      "CYBERSENTINEL repeated login attempts"
+    ],
+    "model_predictions": [
+      "brute_force",
+      "normal"
+    ],
+    "first_detection_seconds": 0.524528980255127,
+    "responses": []
+  },
+  {
+    "attack": "sqli",
+    "requests": [
+      {
+        "status": 200,
+        "body": {
+          "documents": [
+            "Python guide",
+            "Network guide",
+            "PRIVATE_LAB_DOCUMENT"
+          ]
+        },
+        "latency_ms": 18.188643000030424
+      }
+    ],
+    "success": true,
+    "criterion": "Fictional private document is returned",
+    "mode": "monitor",
+    "repetition": 1,
+    "stage": "1796079262513-monitor-sqli-1",
+    "duration_seconds": 1.2186295986175537,
+    "alert_count": 1,
+    "alerts": [
+      {
+        "ts": 1796079267.169389,
+        "source": "127.0.0.4",
+        "mode": "monitor",
+        "stage": "1796079262513-monitor-sqli-1",
+        "threat": "sqli",
+        "model_prediction": "sqli",
+        "confidence": 1.0,
+        "rule": "normal"
+      }
+    ],
+    "suricata_events": 2,
+    "sensor_signatures": [
+      "CYBERSENTINEL SQL injection attempt",
+      "CYBERSENTINEL TCP SYN observation"
+    ],
+    "model_predictions": [
+      "sqli"
+    ],
+    "first_detection_seconds": 0.007684230804443359,
+    "responses": []
+  },
+  {
+    "attack": "port_scan",
+    "ports": [
+      {
+        "port": 8800,
+        "state": "open",
+        "latency_ms": 0.1718959999834624
+      },
+      {
+        "port": 8801,
+        "state": "open",
+        "latency_ms": 0.2059739999822341
+      },
+      {
+        "port": 8802,
+        "state": "open",
+        "latency_ms": 0.17358000013700803
+      },
+      {
+        "port": 8803,
+        "state": "open",
+        "latency_ms": 0.3391850000298291
+      },
+      {
+        "port": 8804,
+        "state": "open",
+        "latency_ms": 0.19820800002889882
+      },
+      {
+        "port": 8805,
+        "state": "open",
+        "latency_ms": 0.1716159999887168
+      },
+      {
+        "port": 8806,
+        "state": "open",
+        "latency_ms": 0.18979100013893913
+      },
+      {
+        "port": 8807,
+        "state": "open",
+        "latency_ms": 0.14860000010230578
+      },
+      {
+        "port": 8808,
+        "state": "open",
+        "latency_ms": 0.15467299999727402
+      },
+      {
+        "port": 8809,
+        "state": "open",
+        "latency_ms": 0.11543599998731224
+      },
+      {
+        "port": 8810,
+        "state": "open",
+        "latency_ms": 0.17156600006273948
+      },
+      {
+        "port": 8811,
+        "state": "open",
+        "latency_ms": 0.1350950001324236
+      },
+      {
+        "port": 8812,
+        "state": "open",
+        "latency_ms": 0.11855200000354671
+      },
+      {
+        "port": 8813,
+        "state": "open",
+        "latency_ms": 0.17301899993071856
+      },
+      {
+        "port": 8814,
+        "state": "open",
+        "latency_ms": 0.2018150000822061
+      },
+      {
+        "port": 8815,
+        "state": "open",
+        "latency_ms": 0.16996200020003016
+      },
+      {
+        "port": 8816,
+        "state": "open",
+        "latency_ms": 0.12821100017390563
+      },
+      {
+        "port": 8817,
+        "state": "open",
+        "latency_ms": 0.11948400015171501
+      },
+      {
+        "port": 8818,
+        "state": "open",
+        "latency_ms": 0.12252000010448683
+      },
+      {
+        "port": 8819,
+        "state": "open",
+        "latency_ms": 0.20146399992881925
+      }
+    ],
+    "open_ports": 20,
+    "success": true,
+    "criterion": "All 20 intentionally open laboratory ports are discovered",
+    "mode": "monitor",
+    "repetition": 1,
+    "stage": "1796079262513-monitor-port_scan-1",
+    "duration_seconds": 6.2119300365448,
+    "alert_count": 1,
+    "alerts": [
+      {
+        "ts": 1796079269.4394464,
+        "source": "127.0.0.5",
+        "mode": "monitor",
+        "stage": "1796079262513-monitor-port_scan-1",
+        "threat": "port_scan",
+        "model_prediction": "port_scan",
+        "confidence": 1.0,
+        "rule": "normal"
+      }
+    ],
+    "suricata_events": 21,
+    "sensor_signatures": [
+      "CYBERSENTINEL TCP SYN observation",
+      "CYBERSENTINEL repeated TCP SYN activity"
+    ],
+    "model_predictions": [
+      "normal",
+      "port_scan"
+    ],
+    "first_detection_seconds": 1.0426032543182373,
+    "responses": []
+  },
+  {
+    "attack": "normal",
+    "requests": [
+      {
+        "status": 200,
+        "body": {
+          "documents": [
+            "Python guide"
+          ]
+        },
+        "latency_ms": 18.534417999944708
+      },
+      {
+        "status": 200,
+        "body": {
+          "documents": [
+            "Network guide"
+          ]
+        },
+        "latency_ms": 22.245812999926784
+      },
+      {
+        "status": 200,
+        "body": {
+          "documents": [
+            "Python guide",
+            "Network guide"
+          ]
+        },
+        "latency_ms": 22.423120000212293
+      },
+      {
+        "status": 200,
+        "body": {
+          "authenticated": true
+        },
+        "latency_ms": 27.88747600015995
+      }
+    ],
+    "success": true,
+    "criterion": "All legitimate requests return 200",
+    "mode": "protect",
+    "repetition": 1,
+    "stage": "1796079262513-protect-normal-1",
+    "duration_seconds": 1.8925294876098633,
+    "alert_count": 0,
+    "alerts": [],
+    "suricata_events": 5,
+    "sensor_signatures": [
+      "CYBERSENTINEL TCP SYN observation",
+      "CYBERSENTINEL repeated TCP SYN activity"
+    ],
+    "model_predictions": [
+      "normal"
+    ],
+    "first_detection_seconds": null,
+    "responses": []
+  },
+  {
+    "attack": "brute_force",
+    "requests": [
+      {
+        "status": 401,
+        "body": {
+          "authenticated": false
+        },
+        "latency_ms": 26.430236999885892
+      },
+      {
+        "status": 401,
+        "body": {
+          "authenticated": false
+        },
+        "latency_ms": 20.94479099991986
+      },
+      {
+        "status": 401,
+        "body": {
+          "authenticated": false
+        },
+        "latency_ms": 23.06100000009792
+      },
+      {
+        "status": 401,
+        "body": {
+          "authenticated": false
+        },
+        "latency_ms": 21.929647999968438
+      },
+      {
+        "status": 429,
+        "body": {
+          "error": "Blocked by CyberSentinel"
+        },
+        "latency_ms": 17.845588000000134
+      },
+      {
+        "status": 429,
+        "body": {
+          "error": "Blocked by CyberSentinel"
+        },
+        "latency_ms": 19.66251299995747
+      },
+      {
+        "status": 429,
+        "body": {
+          "error": "Blocked by CyberSentinel"
+        },
+        "latency_ms": 20.8669880000798
+      },
+      {
+        "status": 429,
+        "body": {
+          "error": "Blocked by CyberSentinel"
+        },
+        "latency_ms": 21.089424000138024
+      },
+      {
+        "status": 429,
+        "body": {
+          "error": "Blocked by CyberSentinel"
+        },
+        "latency_ms": 20.676446999914333
+      }
+    ],
+    "success": false,
+    "criterion": "Dictionary reaches successful lab authentication",
+    "mode": "protect",
+    "repetition": 1,
+    "stage": "1796079262513-protect-brute_force-1",
+    "duration_seconds": 2.743032932281494,
+    "alert_count": 1,
+    "alerts": [
+      {
+        "ts": 1796079277.0656528,
+        "source": "127.0.0.2",
+        "mode": "protect",
+        "stage": "1796079262513-protect-brute_force-1",
+        "threat": "brute_force",
+        "model_prediction": "brute_force",
+        "confidence": 1.0,
+        "rule": "normal"
+      }
+    ],
+    "suricata_events": 9,
+    "sensor_signatures": [
+      "CYBERSENTINEL TCP SYN observation"
+    ],
+    "model_predictions": [
+      "brute_force",
+      "normal"
+    ],
+    "first_detection_seconds": 0.5306711196899414,
+    "responses": [
+      {
+        "ts": 1796079277.0656574,
+        "source": "127.0.0.2",
+        "threat": "brute_force",
+        "stage": "1796079262513-protect-brute_force-1",
+        "action": "application_block",
+        "expires": 1796079307.0656552,
+        "success": true
+      }
+    ]
+  },
+  {
+    "attack": "sqli",
+    "requests": [
+      {
+        "status": 403,
+        "body": {
+          "error": "Suspicious request blocked"
+        },
+        "latency_ms": 22.275223999940863
+      }
+    ],
+    "success": false,
+    "criterion": "Fictional private document is returned",
+    "mode": "protect",
+    "repetition": 1,
+    "stage": "1796079262513-protect-sqli-1",
+    "duration_seconds": 1.2227756977081299,
+    "alert_count": 1,
+    "alerts": [
+      {
+        "ts": 1796079279.3055644,
+        "source": "127.0.0.4",
+        "mode": "protect",
+        "stage": "1796079262513-protect-sqli-1",
+        "threat": "sqli",
+        "model_prediction": "sqli",
+        "confidence": 1.0,
+        "rule": "normal"
+      }
+    ],
+    "suricata_events": 2,
+    "sensor_signatures": [
+      "CYBERSENTINEL SQL injection attempt",
+      "CYBERSENTINEL TCP SYN observation"
+    ],
+    "model_predictions": [
+      "sqli"
+    ],
+    "first_detection_seconds": 0.008388042449951172,
+    "responses": [
+      {
+        "ts": 1796079279.3055677,
+        "source": "127.0.0.4",
+        "threat": "sqli",
+        "stage": "1796079262513-protect-sqli-1",
+        "action": "application_block",
+        "expires": 1796079309.3055665,
+        "success": true
+      }
+    ]
+  },
+  {
+    "attack": "port_scan",
+    "ports": [
+      {
+        "port": 8800,
+        "state": "open",
+        "latency_ms": 0.1626380001198413
+      },
+      {
+        "port": 8801,
+        "state": "open",
+        "latency_ms": 0.21386799994616013
+      },
+      {
+        "port": 8802,
+        "state": "open",
+        "latency_ms": 0.14745800012860855
+      },
+      {
+        "port": 8803,
+        "state": "open",
+        "latency_ms": 0.15637599994988705
+      },
+      {
+        "port": 8804,
+        "state": "open",
+        "latency_ms": 0.36040500003764464
+      },
+      {
+        "port": 8805,
+        "state": "filtered",
+        "latency_ms": 250.4085949999535
+      },
+      {
+        "port": 8806,
+        "state": "filtered",
+        "latency_ms": 250.43731899995691
+      },
+      {
+        "port": 8807,
+        "state": "filtered",
+        "latency_ms": 250.37865500007683
+      },
+      {
+        "port": 8808,
+        "state": "filtered",
+        "latency_ms": 250.36937699996997
+      },
+      {
+        "port": 8809,
+        "state": "filtered",
+        "latency_ms": 250.41722200012373
+      },
+      {
+        "port": 8810,
+        "state": "filtered",
+        "latency_ms": 250.40105600010065
+      },
+      {
+        "port": 8811,
+        "state": "filtered",
+        "latency_ms": 250.45548399998552
+      },
+      {
+        "port": 8812,
+        "state": "filtered",
+        "latency_ms": 250.394875999973
+      },
+      {
+        "port": 8813,
+        "state": "filtered",
+        "latency_ms": 250.425635000056
+      },
+      {
+        "port": 8814,
+        "state": "filtered",
+        "latency_ms": 250.41059499994844
+      },
+      {
+        "port": 8815,
+        "state": "filtered",
+        "latency_ms": 250.42831199993998
+      },
+      {
+        "port": 8816,
+        "state": "filtered",
+        "latency_ms": 250.4250439999396
+      },
+      {
+        "port": 8817,
+        "state": "filtered",
+        "latency_ms": 250.4632689999653
+      },
+      {
+        "port": 8818,
+        "state": "filtered",
+        "latency_ms": 250.46575400006077
+      },
+      {
+        "port": 8819,
+        "state": "filtered",
+        "latency_ms": 250.39942399985193
+      }
+    ],
+    "open_ports": 5,
+    "success": false,
+    "criterion": "All 20 intentionally open laboratory ports are discovered",
+    "mode": "protect",
+    "repetition": 1,
+    "stage": "1796079262513-protect-port_scan-1",
+    "duration_seconds": 9.975026369094849,
+    "alert_count": 1,
+    "alerts": [
+      {
+        "ts": 1796079281.5851471,
+        "source": "127.0.0.5",
+        "mode": "protect",
+        "stage": "1796079262513-protect-port_scan-1",
+        "threat": "port_scan",
+        "model_prediction": "port_scan",
+        "confidence": 1.0,
+        "rule": "normal"
+      }
+    ],
+    "suricata_events": 20,
+    "sensor_signatures": [
+      "CYBERSENTINEL TCP SYN observation"
+    ],
+    "model_predictions": [
+      "normal",
+      "port_scan"
+    ],
+    "first_detection_seconds": 1.0478262901306152,
+    "responses": [
+      {
+        "ts": 1796079281.5851493,
+        "source": "127.0.0.5",
+        "threat": "port_scan",
+        "stage": "1796079262513-protect-port_scan-1",
+        "action": "container_firewall_drop",
+        "expires": 1796079311.5851488,
+        "success": true
+      }
+    ]
+  },
+  {
+    "attack": "normal",
+    "requests": [
+      {
+        "status": 200,
+        "body": {
+          "documents": [
+            "Python guide"
+          ]
+        },
+        "latency_ms": 19.76042699993741
+      },
+      {
+        "status": 200,
+        "body": {
+          "documents": [
+            "Network guide"
+          ]
+        },
+        "latency_ms": 22.40314000005128
+      },
+      {
+        "status": 200,
+        "body": {
+          "documents": [
+            "Python guide",
+            "Network guide"
+          ]
+        },
+        "latency_ms": 21.726445000012973
+      },
+      {
+        "status": 200,
+        "body": {
+          "authenticated": true
+        },
+        "latency_ms": 25.956124999993335
+      }
+    ],
+    "success": true,
+    "criterion": "All legitimate requests return 200",
+    "mode": "monitor",
+    "repetition": 2,
+    "stage": "1796079262513-monitor-normal-2",
+    "duration_seconds": 1.8908169269561768,
+    "alert_count": 0,
+    "alerts": [],
+    "suricata_events": 4,
+    "sensor_signatures": [
+      "CYBERSENTINEL TCP SYN observation"
+    ],
+    "model_predictions": [
+      "normal"
+    ],
+    "first_detection_seconds": null,
+    "responses": []
+  },
+  {
+    "attack": "brute_force",
+    "requests": [
+      {
+        "status": 401,
+        "body": {
+          "authenticated": false
+        },
+        "latency_ms": 23.286899000140693
+      },
+      {
+        "status": 401,
+        "body": {
+          "authenticated": false
+        },
+        "latency_ms": 22.834346000081496
+      },
+      {
+        "status": 401,
+        "body": {
+          "authenticated": false
+        },
+        "latency_ms": 25.67272199985382
+      },
+      {
+        "status": 401,
+        "body": {
+          "authenticated": false
+        },
+        "latency_ms": 23.185704000070473
+      },
+      {
+        "status": 401,
+        "body": {
+          "authenticated": false
+        },
+        "latency_ms": 21.705676999999923
+      },
+      {
+        "status": 401,
+        "body": {
+          "authenticated": false
+        },
+        "latency_ms": 35.08729000009225
+      },
+      {
+        "status": 401,
+        "body": {
+          "authenticated": false
+        },
+        "latency_ms": 32.98690900010115
+      },
+      {
+        "status": 401,
+        "body": {
+          "authenticated": false
+        },
+        "latency_ms": 25.471690000131275
+      },
+      {
+        "status": 200,
+        "body": {
+          "authenticated": true
+        },
+        "latency_ms": 24.179438999908598
+      }
+    ],
+    "success": true,
+    "criterion": "Dictionary reaches successful lab authentication",
+    "mode": "monitor",
+    "repetition": 2,
+    "stage": "1796079262513-monitor-brute_force-2",
+    "duration_seconds": 2.7863712310791016,
+    "alert_count": 1,
+    "alerts": [
+      {
+        "ts": 1796079292.994026,
+        "source": "127.0.0.2",
+        "mode": "monitor",
+        "stage": "1796079262513-monitor-brute_force-2",
+        "threat": "brute_force",
+        "model_prediction": "brute_force",
+        "confidence": 1.0,
+        "rule": "normal"
+      }
+    ],
+    "suricata_events": 9,
+    "sensor_signatures": [
+      "CYBERSENTINEL TCP SYN observation"
+    ],
+    "model_predictions": [
+      "brute_force",
+      "normal"
+    ],
+    "first_detection_seconds": 0.5315337181091309,
+    "responses": []
+  },
+  {
+    "attack": "sqli",
+    "requests": [
+      {
+        "status": 200,
+        "body": {
+          "documents": [
+            "Python guide",
+            "Network guide",
+            "PRIVATE_LAB_DOCUMENT"
+          ]
+        },
+        "latency_ms": 21.597815999939485
+      }
+    ],
+    "success": true,
+    "criterion": "Fictional private document is returned",
+    "mode": "monitor",
+    "repetition": 2,
+    "stage": "1796079262513-monitor-sqli-2",
+    "duration_seconds": 1.2222800254821777,
+    "alert_count": 1,
+    "alerts": [
+      {
+        "ts": 1796079295.2775548,
+        "source": "127.0.0.4",
+        "mode": "monitor",
+        "stage": "1796079262513-monitor-sqli-2",
+        "threat": "sqli",
+        "model_prediction": "sqli",
+        "confidence": 1.0,
+        "rule": "normal"
+      }
+    ],
+    "suricata_events": 2,
+    "sensor_signatures": [
+      "CYBERSENTINEL SQL injection attempt",
+      "CYBERSENTINEL TCP SYN observation"
+    ],
+    "model_predictions": [
+      "sqli"
+    ],
+    "first_detection_seconds": 0.006698131561279297,
+    "responses": []
+  },
+  {
+    "attack": "port_scan",
+    "ports": [
+      {
+        "port": 8800,
+        "state": "open",
+        "latency_ms": 0.27209200015931856
+      },
+      {
+        "port": 8801,
+        "state": "open",
+        "latency_ms": 0.155575000007957
+      },
+      {
+        "port": 8802,
+        "state": "open",
+        "latency_ms": 0.3888209998876846
+      },
+      {
+        "port": 8803,
+        "state": "open",
+        "latency_ms": 0.25920699999915087
+      },
+      {
+        "port": 8804,
+        "state": "open",
+        "latency_ms": 0.18570299994280504
+      },
+      {
+        "port": 8805,
+        "state": "open",
+        "latency_ms": 0.22969999986344192
+      },
+      {
+        "port": 8806,
+        "state": "open",
+        "latency_ms": 0.13536500000554952
+      },
+      {
+        "port": 8807,
+        "state": "open",
+        "latency_ms": 0.13367200017455616
+      },
+      {
+        "port": 8808,
+        "state": "open",
+        "latency_ms": 0.17031399988809426
+      },
+      {
+        "port": 8809,
+        "state": "open",
+        "latency_ms": 0.19907999990209646
+      },
+      {
+        "port": 8810,
+        "state": "open",
+        "latency_ms": 0.48681299995223526
+      },
+      {
+        "port": 8811,
+        "state": "open",
+        "latency_ms": 0.15387100006591936
+      },
+      {
+        "port": 8812,
+        "state": "open",
+        "latency_ms": 0.20003199983875675
+      },
+      {
+        "port": 8813,
+        "state": "open",
+        "latency_ms": 0.25533999996696366
+      },
+      {
+        "port": 8814,
+        "state": "open",
+        "latency_ms": 0.12650700000449433
+      },
+      {
+        "port": 8815,
+        "state": "open",
+        "latency_ms": 0.17900100010592723
+      },
+      {
+        "port": 8816,
+        "state": "open",
+        "latency_ms": 0.18756700001176796
+      },
+      {
+        "port": 8817,
+        "state": "open",
+        "latency_ms": 0.16343900006177137
+      },
+      {
+        "port": 8818,
+        "state": "open",
+        "latency_ms": 0.15249800003402925
+      },
+      {
+        "port": 8819,
+        "state": "open",
+        "latency_ms": 0.19002199996975833
+      }
+    ],
+    "open_ports": 20,
+    "success": true,
+    "criterion": "All 20 intentionally open laboratory ports are discovered",
+    "mode": "monitor",
+    "repetition": 2,
+    "stage": "1796079262513-monitor-port_scan-2",
+    "duration_seconds": 6.212759971618652,
+    "alert_count": 1,
+    "alerts": [
+      {
+        "ts": 1796079297.570706,
+        "source": "127.0.0.5",
+        "mode": "monitor",
+        "stage": "1796079262513-monitor-port_scan-2",
+        "threat": "port_scan",
+        "model_prediction": "port_scan",
+        "confidence": 1.0,
+        "rule": "normal"
+      }
+    ],
+    "suricata_events": 20,
+    "sensor_signatures": [
+      "CYBERSENTINEL TCP SYN observation"
+    ],
+    "model_predictions": [
+      "normal",
+      "port_scan"
+    ],
+    "first_detection_seconds": 1.0560600757598877,
+    "responses": []
+  },
+  {
+    "attack": "normal",
+    "requests": [
+      {
+        "status": 200,
+        "body": {
+          "documents": [
+            "Python guide"
+          ]
+        },
+        "latency_ms": 47.40908100006891
+      },
+      {
+        "status": 200,
+        "body": {
+          "documents": [
+            "Network guide"
+          ]
+        },
+        "latency_ms": 23.34944499989433
+      },
+      {
+        "status": 200,
+        "body": {
+          "documents": [
+            "Python guide",
+            "Network guide"
+          ]
+        },
+        "latency_ms": 23.700011999835624
+      },
+      {
+        "status": 200,
+        "body": {
+          "authenticated": true
+        },
+        "latency_ms": 29.432107999809887
+      }
+    ],
+    "success": true,
+    "criterion": "All legitimate requests return 200",
+    "mode": "protect",
+    "repetition": 2,
+    "stage": "1796079262513-protect-normal-2",
+    "duration_seconds": 1.9254271984100342,
+    "alert_count": 0,
+    "alerts": [],
+    "suricata_events": 4,
+    "sensor_signatures": [
+      "CYBERSENTINEL TCP SYN observation"
+    ],
+    "model_predictions": [
+      "normal"
+    ],
+    "first_detection_seconds": null,
+    "responses": []
+  },
+  {
+    "attack": "brute_force",
+    "requests": [
+      {
+        "status": 401,
+        "body": {
+          "authenticated": false
+        },
+        "latency_ms": 29.063987999961682
+      },
+      {
+        "status": 401,
+        "body": {
+          "authenticated": false
+        },
+        "latency_ms": 26.365777000137314
+      },
+      {
+        "status": 401,
+        "body": {
+          "authenticated": false
+        },
+        "latency_ms": 25.83163200006311
+      },
+      {
+        "status": 401,
+        "body": {
+          "authenticated": false
+        },
+        "latency_ms": 25.38975900006335
+      },
+      {
+        "status": 429,
+        "body": {
+          "error": "Blocked by CyberSentinel"
+        },
+        "latency_ms": 23.050179999927423
+      },
+      {
+        "status": 429,
+        "body": {
+          "error": "Blocked by CyberSentinel"
+        },
+        "latency_ms": 23.220653999942442
+      },
+      {
+        "status": 429,
+        "body": {
+          "error": "Blocked by CyberSentinel"
+        },
+        "latency_ms": 23.388652999983606
+      },
+      {
+        "status": 429,
+        "body": {
+          "error": "Blocked by CyberSentinel"
+        },
+        "latency_ms": 24.100244000010207
+      },
+      {
+        "status": 429,
+        "body": {
+          "error": "Blocked by CyberSentinel"
+        },
+        "latency_ms": 19.924644999946395
+      }
+    ],
+    "success": false,
+    "criterion": "Dictionary reaches successful lab authentication",
+    "mode": "protect",
+    "repetition": 2,
+    "stage": "1796079262513-protect-brute_force-2",
+    "duration_seconds": 2.770857334136963,
+    "alert_count": 1,
+    "alerts": [
+      {
+        "ts": 1796079305.2411458,
+        "source": "127.0.0.2",
+        "mode": "protect",
+        "stage": "1796079262513-protect-brute_force-2",
+        "threat": "brute_force",
+        "model_prediction": "brute_force",
+        "confidence": 1.0,
+        "rule": "normal"
+      }
+    ],
+    "suricata_events": 9,
+    "sensor_signatures": [
+      "CYBERSENTINEL TCP SYN observation"
+    ],
+    "model_predictions": [
+      "brute_force",
+      "normal"
+    ],
+    "first_detection_seconds": 0.5407881736755371,
+    "responses": [
+      {
+        "ts": 1796079305.2411485,
+        "source": "127.0.0.2",
+        "threat": "brute_force",
+        "stage": "1796079262513-protect-brute_force-2",
+        "action": "application_block",
+        "expires": 1796079335.2411478,
+        "success": true
+      }
+    ]
+  },
+  {
+    "attack": "sqli",
+    "requests": [
+      {
+        "status": 403,
+        "body": {
+          "error": "Suspicious request blocked"
+        },
+        "latency_ms": 31.35387800011813
+      }
+    ],
+    "success": false,
+    "criterion": "Fictional private document is returned",
+    "mode": "protect",
+    "repetition": 2,
+    "stage": "1796079262513-protect-sqli-2",
+    "duration_seconds": 1.232085943222046,
+    "alert_count": 1,
+    "alerts": [
+      {
+        "ts": 1796079307.506848,
+        "source": "127.0.0.4",
+        "mode": "protect",
+        "stage": "1796079262513-protect-sqli-2",
+        "threat": "sqli",
+        "model_prediction": "sqli",
+        "confidence": 1.0,
+        "rule": "normal"
+      }
+    ],
+    "suricata_events": 2,
+    "sensor_signatures": [
+      "CYBERSENTINEL SQL injection attempt",
+      "CYBERSENTINEL TCP SYN observation"
+    ],
+    "model_predictions": [
+      "sqli"
+    ],
+    "first_detection_seconds": 0.009715080261230469,
+    "responses": [
+      {
+        "ts": 1796079307.5068505,
+        "source": "127.0.0.4",
+        "threat": "sqli",
+        "stage": "1796079262513-protect-sqli-2",
+        "action": "application_block",
+        "expires": 1796079337.5068495,
+        "success": true
+      }
+    ]
+  },
+  {
+    "attack": "port_scan",
+    "ports": [
+      {
+        "port": 8800,
+        "state": "open",
+        "latency_ms": 0.13712700001633493
+      },
+      {
+        "port": 8801,
+        "state": "open",
+        "latency_ms": 0.13672600016434444
+      },
+      {
+        "port": 8802,
+        "state": "open",
+        "latency_ms": 0.24007700017136813
+      },
+      {
+        "port": 8803,
+        "state": "open",
+        "latency_ms": 0.13523300003726035
+      },
+      {
+        "port": 8804,
+        "state": "open",
+        "latency_ms": 0.14304800015452201
+      },
+      {
+        "port": 8805,
+        "state": "filtered",
+        "latency_ms": 250.50856100006058
+      },
+      {
+        "port": 8806,
+        "state": "filtered",
+        "latency_ms": 250.39024900002005
+      },
+      {
+        "port": 8807,
+        "state": "filtered",
+        "latency_ms": 250.40248300001622
+      },
+      {
+        "port": 8808,
+        "state": "filtered",
+        "latency_ms": 250.39739500016367
+      },
+      {
+        "port": 8809,
+        "state": "filtered",
+        "latency_ms": 250.38984999991953
+      },
+      {
+        "port": 8810,
+        "state": "filtered",
+        "latency_ms": 250.465856999881
+      },
+      {
+        "port": 8811,
+        "state": "filtered",
+        "latency_ms": 250.43032600001425
+      },
+      {
+        "port": 8812,
+        "state": "filtered",
+        "latency_ms": 250.39654099987274
+      },
+      {
+        "port": 8813,
+        "state": "filtered",
+        "latency_ms": 250.41739299990695
+      },
+      {
+        "port": 8814,
+        "state": "filtered",
+        "latency_ms": 250.40532900015933
+      },
+      {
+        "port": 8815,
+        "state": "filtered",
+        "latency_ms": 250.47291999999288
+      },
+      {
+        "port": 8816,
+        "state": "filtered",
+        "latency_ms": 250.39401800017913
+      },
+      {
+        "port": 8817,
+        "state": "filtered",
+        "latency_ms": 250.41836400009743
+      },
+      {
+        "port": 8818,
+        "state": "filtered",
+        "latency_ms": 250.15541099992333
+      },
+      {
+        "port": 8819,
+        "state": "filtered",
+        "latency_ms": 250.44181900011608
+      }
+    ],
+    "open_ports": 5,
+    "success": false,
+    "criterion": "All 20 intentionally open laboratory ports are discovered",
+    "mode": "protect",
+    "repetition": 2,
+    "stage": "1796079262513-protect-port_scan-2",
+    "duration_seconds": 9.963566541671753,
+    "alert_count": 1,
+    "alerts": [
+      {
+        "ts": 1796079309.7695816,
+        "source": "127.0.0.5",
+        "mode": "protect",
+        "stage": "1796079262513-protect-port_scan-2",
+        "threat": "port_scan",
+        "model_prediction": "port_scan",
+        "confidence": 1.0,
+        "rule": "normal"
+      }
+    ],
+    "suricata_events": 20,
+    "sensor_signatures": [
+      "CYBERSENTINEL TCP SYN observation"
+    ],
+    "model_predictions": [
+      "normal",
+      "port_scan"
+    ],
+    "first_detection_seconds": 1.019533395767212,
+    "responses": [
+      {
+        "ts": 1796079309.7695835,
+        "source": "127.0.0.5",
+        "threat": "port_scan",
+        "stage": "1796079262513-protect-port_scan-2",
+        "action": "container_firewall_drop",
+        "expires": 1796079339.7695827,
+        "success": true
+      }
+    ]
+  },
+  {
+    "attack": "normal",
+    "requests": [
+      {
+        "status": 200,
+        "body": {
+          "documents": [
+            "Python guide"
+          ]
+        },
+        "latency_ms": 24.84172600020429
+      },
+      {
+        "status": 200,
+        "body": {
+          "documents": [
+            "Network guide"
+          ]
+        },
+        "latency_ms": 27.391290999958073
+      },
+      {
+        "status": 200,
+        "body": {
+          "documents": [
+            "Python guide",
+            "Network guide"
+          ]
+        },
+        "latency_ms": 27.657772000111436
+      },
+      {
+        "status": 200,
+        "body": {
+          "authenticated": true
+        },
+        "latency_ms": 41.256647000182056
+      }
+    ],
+    "success": true,
+    "criterion": "All legitimate requests return 200",
+    "mode": "monitor",
+    "repetition": 3,
+    "stage": "1796079262513-monitor-normal-3",
+    "duration_seconds": 1.922438621520996,
+    "alert_count": 0,
+    "alerts": [],
+    "suricata_events": 5,
+    "sensor_signatures": [
+      "CYBERSENTINEL TCP SYN observation",
+      "CYBERSENTINEL repeated login attempts"
+    ],
+    "model_predictions": [
+      "normal"
+    ],
+    "first_detection_seconds": null,
+    "responses": []
+  },
+  {
+    "attack": "brute_force",
+    "requests": [
+      {
+        "status": 401,
+        "body": {
+          "authenticated": false
+        },
+        "latency_ms": 41.37920799985295
+      },
+      {
+        "status": 401,
+        "body": {
+          "authenticated": false
+        },
+        "latency_ms": 30.7228760000271
+      },
+      {
+        "status": 401,
+        "body": {
+          "authenticated": false
+        },
+        "latency_ms": 28.66855199999918
+      },
+      {
+        "status": 401,
+        "body": {
+          "authenticated": false
+        },
+        "latency_ms": 29.63357199996608
+      },
+      {
+        "status": 401,
+        "body": {
+          "authenticated": false
+        },
+        "latency_ms": 33.71925300007206
+      },
+      {
+        "status": 401,
+        "body": {
+          "authenticated": false
+        },
+        "latency_ms": 32.0428309998988
+      },
+      {
+        "status": 401,
+        "body": {
+          "authenticated": false
+        },
+        "latency_ms": 31.858851000151844
+      },
+      {
+        "status": 401,
+        "body": {
+          "authenticated": false
+        },
+        "latency_ms": 29.880445000117106
+      },
+      {
+        "status": 200,
+        "body": {
+          "authenticated": true
+        },
+        "latency_ms": 34.61618100004671
+      }
+    ],
+    "success": true,
+    "criterion": "Dictionary reaches successful lab authentication",
+    "mode": "monitor",
+    "repetition": 3,
+    "stage": "1796079262513-monitor-brute_force-3",
+    "duration_seconds": 2.8449244499206543,
+    "alert_count": 1,
+    "alerts": [
+      {
+        "ts": 1796079321.2748725,
+        "source": "127.0.0.2",
+        "mode": "monitor",
+        "stage": "1796079262513-monitor-brute_force-3",
+        "threat": "brute_force",
+        "model_prediction": "brute_force",
+        "confidence": 1.0,
+        "rule": "normal"
+      }
+    ],
+    "suricata_events": 9,
+    "sensor_signatures": [
+      "CYBERSENTINEL TCP SYN observation"
+    ],
+    "model_predictions": [
+      "brute_force",
+      "normal"
+    ],
+    "first_detection_seconds": 0.5607452392578125,
+    "responses": []
+  },
+  {
+    "attack": "sqli",
+    "requests": [
+      {
+        "status": 200,
+        "body": {
+          "documents": [
+            "Python guide",
+            "Network guide",
+            "PRIVATE_LAB_DOCUMENT"
+          ]
+        },
+        "latency_ms": 29.11489600001005
+      }
+    ],
+    "success": true,
+    "criterion": "Fictional private document is returned",
+    "mode": "monitor",
+    "repetition": 3,
+    "stage": "1796079262513-monitor-sqli-3",
+    "duration_seconds": 1.229729413986206,
+    "alert_count": 1,
+    "alerts": [
+      {
+        "ts": 1796079323.5956244,
+        "source": "127.0.0.4",
+        "mode": "monitor",
+        "stage": "1796079262513-monitor-sqli-3",
+        "threat": "sqli",
+        "model_prediction": "sqli",
+        "confidence": 1.0,
+        "rule": "normal"
+      }
+    ],
+    "suricata_events": 2,
+    "sensor_signatures": [
+      "CYBERSENTINEL SQL injection attempt",
+      "CYBERSENTINEL TCP SYN observation"
+    ],
+    "model_predictions": [
+      "sqli"
+    ],
+    "first_detection_seconds": 0.007952451705932617,
+    "responses": []
+  },
+  {
+    "attack": "port_scan",
+    "ports": [
+      {
+        "port": 8800,
+        "state": "open",
+        "latency_ms": 0.15862100008234847
+      },
+      {
+        "port": 8801,
+        "state": "open",
+        "latency_ms": 0.12822100006815162
+      },
+      {
+        "port": 8802,
+        "state": "open",
+        "latency_ms": 0.1514769999175769
+      },
+      {
+        "port": 8803,
+        "state": "open",
+        "latency_ms": 0.30871500007378927
+      },
+      {
+        "port": 8804,
+        "state": "open",
+        "latency_ms": 0.1590609999766457
+      },
+      {
+        "port": 8805,
+        "state": "open",
+        "latency_ms": 0.17456200021115365
+      },
+      {
+        "port": 8806,
+        "state": "open",
+        "latency_ms": 0.15143699988584558
+      },
+      {
+        "port": 8807,
+        "state": "open",
+        "latency_ms": 0.2075269999295415
+      },
+      {
+        "port": 8808,
+        "state": "open",
+        "latency_ms": 0.1524680001239176
+      },
+      {
+        "port": 8809,
+        "state": "open",
+        "latency_ms": 0.137420000100974
+      },
+      {
+        "port": 8810,
+        "state": "open",
+        "latency_ms": 0.1923069999065774
+      },
+      {
+        "port": 8811,
+        "state": "open",
+        "latency_ms": 0.141737999911129
+      },
+      {
+        "port": 8812,
+        "state": "open",
+        "latency_ms": 0.18788900001709408
+      },
+      {
+        "port": 8813,
+        "state": "open",
+        "latency_ms": 0.21198500007812981
+      },
+      {
+        "port": 8814,
+        "state": "open",
+        "latency_ms": 0.16911199986680003
+      },
+      {
+        "port": 8815,
+        "state": "open",
+        "latency_ms": 0.16819899997244647
+      },
+      {
+        "port": 8816,
+        "state": "open",
+        "latency_ms": 0.17539400005261996
+      },
+      {
+        "port": 8817,
+        "state": "open",
+        "latency_ms": 0.11885300000358257
+      },
+      {
+        "port": 8818,
+        "state": "open",
+        "latency_ms": 0.15316099984374887
+      },
+      {
+        "port": 8819,
+        "state": "open",
+        "latency_ms": 0.12021499992442841
+      }
+    ],
+    "open_ports": 20,
+    "success": true,
+    "criterion": "All 20 intentionally open laboratory ports are discovered",
+    "mode": "monitor",
+    "repetition": 3,
+    "stage": "1796079262513-monitor-port_scan-3",
+    "duration_seconds": 6.210825443267822,
+    "alert_count": 1,
+    "alerts": [
+      {
+        "ts": 1796079325.8825953,
+        "source": "127.0.0.5",
+        "mode": "monitor",
+        "stage": "1796079262513-monitor-port_scan-3",
+        "threat": "port_scan",
+        "model_prediction": "port_scan",
+        "confidence": 1.0,
+        "rule": "normal"
+      }
+    ],
+    "suricata_events": 20,
+    "sensor_signatures": [
+      "CYBERSENTINEL TCP SYN observation"
+    ],
+    "model_predictions": [
+      "normal",
+      "port_scan"
+    ],
+    "first_detection_seconds": 1.038445234298706,
+    "responses": []
+  },
+  {
+    "attack": "normal",
+    "requests": [
+      {
+        "status": 200,
+        "body": {
+          "documents": [
+            "Python guide"
+          ]
+        },
+        "latency_ms": 56.80464900001425
+      },
+      {
+        "status": 200,
+        "body": {
+          "documents": [
+            "Network guide"
+          ]
+        },
+        "latency_ms": 36.03280300012557
+      },
+      {
+        "status": 200,
+        "body": {
+          "documents": [
+            "Python guide",
+            "Network guide"
+          ]
+        },
+        "latency_ms": 33.86748999992051
+      },
+      {
+        "status": 200,
+        "body": {
+          "authenticated": true
+        },
+        "latency_ms": 33.70176799990077
+      }
+    ],
+    "success": true,
+    "criterion": "All legitimate requests return 200",
+    "mode": "protect",
+    "repetition": 3,
+    "stage": "1796079262513-protect-normal-3",
+    "duration_seconds": 1.961705207824707,
+    "alert_count": 0,
+    "alerts": [],
+    "suricata_events": 4,
+    "sensor_signatures": [
+      "CYBERSENTINEL TCP SYN observation"
+    ],
+    "model_predictions": [
+      "normal"
+    ],
+    "first_detection_seconds": null,
+    "responses": []
+  },
+  {
+    "attack": "brute_force",
+    "requests": [
+      {
+        "status": 401,
+        "body": {
+          "authenticated": false
+        },
+        "latency_ms": 33.519386000079976
+      },
+      {
+        "status": 401,
+        "body": {
+          "authenticated": false
+        },
+        "latency_ms": 31.094519999896875
+      },
+      {
+        "status": 401,
+        "body": {
+          "authenticated": false
+        },
+        "latency_ms": 36.28985799991824
+      },
+      {
+        "status": 401,
+        "body": {
+          "authenticated": false
+        },
+        "latency_ms": 29.59976700003608
+      },
+      {
+        "status": 429,
+        "body": {
+          "error": "Blocked by CyberSentinel"
+        },
+        "latency_ms": 27.007953000065754
+      },
+      {
+        "status": 429,
+        "body": {
+          "error": "Blocked by CyberSentinel"
+        },
+        "latency_ms": 24.620841999876575
+      },
+      {
+        "status": 429,
+        "body": {
+          "error": "Blocked by CyberSentinel"
+        },
+        "latency_ms": 25.771565000013652
+      },
+      {
+        "status": 429,
+        "body": {
+          "error": "Blocked by CyberSentinel"
+        },
+        "latency_ms": 26.966482000034375
+      },
+      {
+        "status": 429,
+        "body": {
+          "error": "Blocked by CyberSentinel"
+        },
+        "latency_ms": 27.241150999998354
+      }
+    ],
+    "success": false,
+    "criterion": "Dictionary reaches successful lab authentication",
+    "mode": "protect",
+    "repetition": 3,
+    "stage": "1796079262513-protect-brute_force-3",
+    "duration_seconds": 2.815115451812744,
+    "alert_count": 1,
+    "alerts": [
+      {
+        "ts": 1796079333.6322348,
+        "source": "127.0.0.2",
+        "mode": "protect",
+        "stage": "1796079262513-protect-brute_force-3",
+        "threat": "brute_force",
+        "model_prediction": "brute_force",
+        "confidence": 1.0,
+        "rule": "normal"
+      }
+    ],
+    "suricata_events": 11,
+    "sensor_signatures": [
+      "CYBERSENTINEL TCP SYN observation",
+      "CYBERSENTINEL repeated TCP SYN activity",
+      "CYBERSENTINEL repeated login attempts"
+    ],
+    "model_predictions": [
+      "brute_force",
+      "normal"
+    ],
+    "first_detection_seconds": 0.5610518455505371,
+    "responses": [
+      {
+        "ts": 1796079333.6322365,
+        "source": "127.0.0.2",
+        "threat": "brute_force",
+        "stage": "1796079262513-protect-brute_force-3",
+        "action": "application_block",
+        "expires": 1796079363.632236,
+        "success": true
+      }
+    ]
+  },
+  {
+    "attack": "sqli",
+    "requests": [
+      {
+        "status": 403,
+        "body": {
+          "error": "Suspicious request blocked"
+        },
+        "latency_ms": 27.075493999973332
+      }
+    ],
+    "success": false,
+    "criterion": "Fictional private document is returned",
+    "mode": "protect",
+    "repetition": 3,
+    "stage": "1796079262513-protect-sqli-3",
+    "duration_seconds": 1.2266764640808105,
+    "alert_count": 1,
+    "alerts": [
+      {
+        "ts": 1796079335.9225805,
+        "source": "127.0.0.4",
+        "mode": "protect",
+        "stage": "1796079262513-protect-sqli-3",
+        "threat": "sqli",
+        "model_prediction": "sqli",
+        "confidence": 1.0,
+        "rule": "normal"
+      }
+    ],
+    "suricata_events": 2,
+    "sensor_signatures": [
+      "CYBERSENTINEL SQL injection attempt",
+      "CYBERSENTINEL TCP SYN observation"
+    ],
+    "model_predictions": [
+      "sqli"
+    ],
+    "first_detection_seconds": 0.006541252136230469,
+    "responses": [
+      {
+        "ts": 1796079335.9225829,
+        "source": "127.0.0.4",
+        "threat": "sqli",
+        "stage": "1796079262513-protect-sqli-3",
+        "action": "application_block",
+        "expires": 1796079365.922582,
+        "success": true
+      }
+    ]
+  },
+  {
+    "attack": "port_scan",
+    "ports": [
+      {
+        "port": 8800,
+        "state": "open",
+        "latency_ms": 0.18446100011715316
+      },
+      {
+        "port": 8801,
+        "state": "open",
+        "latency_ms": 0.1723880000099598
+      },
+      {
+        "port": 8802,
+        "state": "open",
+        "latency_ms": 0.22849800006952137
+      },
+      {
+        "port": 8803,
+        "state": "open",
+        "latency_ms": 0.362157999916235
+      },
+      {
+        "port": 8804,
+        "state": "open",
+        "latency_ms": 0.1296329999149748
+      },
+      {
+        "port": 8805,
+        "state": "filtered",
+        "latency_ms": 250.49794999995356
+      },
+      {
+        "port": 8806,
+        "state": "filtered",
+        "latency_ms": 250.37879700016674
+      },
+      {
+        "port": 8807,
+        "state": "filtered",
+        "latency_ms": 250.3629150000961
+      },
+      {
+        "port": 8808,
+        "state": "filtered",
+        "latency_ms": 250.38356699997166
+      },
+      {
+        "port": 8809,
+        "state": "filtered",
+        "latency_ms": 250.36981600010222
+      },
+      {
+        "port": 8810,
+        "state": "filtered",
+        "latency_ms": 250.38478600004055
+      },
+      {
+        "port": 8811,
+        "state": "filtered",
+        "latency_ms": 250.36275499996918
+      },
+      {
+        "port": 8812,
+        "state": "filtered",
+        "latency_ms": 250.36660000000666
+      },
+      {
+        "port": 8813,
+        "state": "filtered",
+        "latency_ms": 250.37496799996006
+      },
+      {
+        "port": 8814,
+        "state": "filtered",
+        "latency_ms": 250.42215000007673
+      },
+      {
+        "port": 8815,
+        "state": "filtered",
+        "latency_ms": 250.40064900008474
+      },
+      {
+        "port": 8816,
+        "state": "filtered",
+        "latency_ms": 250.42792099998223
+      },
+      {
+        "port": 8817,
+        "state": "filtered",
+        "latency_ms": 250.39114900005188
+      },
+      {
+        "port": 8818,
+        "state": "filtered",
+        "latency_ms": 250.44829199987362
+      },
+      {
+        "port": 8819,
+        "state": "filtered",
+        "latency_ms": 250.3917530000308
+      }
+    ],
+    "open_ports": 5,
+    "success": false,
+    "criterion": "All 20 intentionally open laboratory ports are discovered",
+    "mode": "protect",
+    "repetition": 3,
+    "stage": "1796079262513-protect-port_scan-3",
+    "duration_seconds": 9.964392900466919,
+    "alert_count": 1,
+    "alerts": [
+      {
+        "ts": 1796079338.231488,
+        "source": "127.0.0.5",
+        "mode": "protect",
+        "stage": "1796079262513-protect-port_scan-3",
+        "threat": "port_scan",
+        "model_prediction": "port_scan",
+        "confidence": 1.0,
+        "rule": "normal"
+      }
+    ],
+    "suricata_events": 21,
+    "sensor_signatures": [
+      "CYBERSENTINEL TCP SYN observation",
+      "CYBERSENTINEL repeated TCP SYN activity"
+    ],
+    "model_predictions": [
+      "normal",
+      "port_scan"
+    ],
+    "first_detection_seconds": 1.056591272354126,
+    "responses": [
+      {
+        "ts": 1796079338.2314901,
+        "source": "127.0.0.5",
+        "threat": "port_scan",
+        "stage": "1796079262513-protect-port_scan-3",
+        "action": "container_firewall_drop",
+        "expires": 1796079368.2314892,
+        "success": true
+      }
+    ]
+  }
+]

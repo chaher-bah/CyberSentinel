@@ -1,0 +1,4 @@
+alert tcp 127.0.0.0/8 any -> 127.0.0.1 any (msg:"CYBERSENTINEL TCP SYN observation"; flags:S; flow:stateless; sid:1000001; rev:1;)
+alert http 127.0.0.0/8 any -> 127.0.0.1 any (msg:"CYBERSENTINEL SQL injection attempt"; flow:established,to_server; http.uri; pcre:"/(?:union.*select|or.*(?:1=1|2>1))/i"; sid:1000002; rev:1;)
+alert http 127.0.0.0/8 any -> 127.0.0.1 any (msg:"CYBERSENTINEL repeated login attempts"; flow:established,to_server; http.uri; content:"/login"; threshold:type both,track by_src,count 5,seconds 60; sid:1000003; rev:1;)
+alert tcp 127.0.0.0/8 any -> 127.0.0.1 any (msg:"CYBERSENTINEL repeated TCP SYN activity"; flags:S; flow:stateless; threshold:type both,track by_src,count 8,seconds 60; sid:1000004; rev:1;)

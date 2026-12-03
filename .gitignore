@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 data/*.sqlite3*
 reports/*.json
+~$Presentation_CyberSentinel.pptx

@@ -1,0 +1,254 @@
+{
+  "experiment_run_id": "1796079262513",
+  "checks": {
+    "monitor_attacks_succeed": true,
+    "protected_attacks_contained": true,
+    "legitimate_requests_pass": true,
+    "real_suricata_telemetry": true,
+    "firewall_response_executed": true,
+    "no_response_errors": true,
+    "correlated_network_and_application": true,
+    "three_threats_in_correlated_incident": true,
+    "no_capture_packet_drops": true
+  },
+  "automated_tests": 17,
+  "presentation_slides": 16,
+  "files": {
+    ".dockerignore": {
+      "bytes": 93,
+      "sha256": "da8e899f36fb7ea0c162e0b6038f538f380b0986c4283102b5d1cbbe1872a27f"
+    },
+    ".gitignore": {
+      "bytes": 57,
+      "sha256": "d369b65741b6f0ae2c279d7837bdeb82dd45c42b6db68c4dadf95ee2bed24d50"
+    },
+    "artifacts/dataset.csv": {
+      "bytes": 90431,
+      "sha256": "61fd0d3037ad59468e9c08395b575b3e73491c07d385e6908f0278aa7377fe9e"
+    },
+    "artifacts/experiment_progress.json": {
+      "bytes": 47647,
+      "sha256": "65f481b945b9b55e9509f1686fc0be92660358f98b13be9d2104603bb88f3169"
+    },
+    "artifacts/experiments.json": {
+      "bytes": 53088,
+      "sha256": "9156adcfb59768315f001d3ebfd16140e784a9ddf7854d9a011f369769c87531"
+    },
+    "artifacts/live_events.jsonl": {
+      "bytes": 81741,
+      "sha256": "2cc4ae61b838e46a159d4d377677e8e5c1aae05a50df52681ea90ae9cb9e3a9d"
+    },
+    "artifacts/ml_comparison.png": {
+      "bytes": 67558,
+      "sha256": "aafd94c3ad1fee86fa47a91043053bd14d785294b400568b35c073a37edcf705"
+    },
+    "artifacts/ml_results.json": {
+      "bytes": 9367,
+      "sha256": "81d507cf1b1a1ade2cde601230236ba3eb4559cd48734f317fe2e062a14a0199"
+    },
+    "artifacts/model.joblib": {
+      "bytes": 3317,
+      "sha256": "aa52309b2fd2ca0698279638bfdd0e63665b83a267a63117b4f10654690e15bf"
+    },
+    "artifacts/predictions.jsonl": {
+      "bytes": 144683,
+      "sha256": "074b9e2e062ac3ba74d1affd10599d8f0e9846dd073da543451f3e4cb9e96dce"
+    },
+    "artifacts/Rapport_CyberSentinel.html": {
+      "bytes": 10483,
+      "sha256": "e864e20f04d70a9d0535b3d086254087da36015ebb963bc6a6a1248e330b508f"
+    },
+    "artifacts/Rapport_CyberSentinel.md": {
+      "bytes": 7643,
+      "sha256": "a6784eb36c876f67f2087a3cac587bb72d3b06d5a67fb77093d3e0bb409fc1cb"
+    },
+    "artifacts/run_status.json": {
+      "bytes": 147,
+      "sha256": "7b3b295b051eac02b6166387eefb9689b7025498eed348fac0b435c476ca81d6"
+    },
+    "artifacts/sensor/eve.json": {
+      "bytes": 609957,
+      "sha256": "6dd44664cb14b44a3d09e8d574dbd878689de768f708fb3daddea4704c0d90dc"
+    },
+    "artifacts/sensor/fast.log": {
+      "bytes": 156811,
+      "sha256": "3bc00be96b5903c3282af27d4534acac329bff5d96a4ae63e44aca90bf2c9eb2"
+    },
+    "artifacts/sensor/lab.pcap": {
+      "bytes": 192111,
+      "sha256": "7b0bae6ed448977a32557fa363677c95be2d3a7cc02ab69cda5d2f5e174058ae"
+    },
+    "artifacts/sensor/suricata.log": {
+      "bytes": 213,
+      "sha256": "5eb6ebaf0187638d28c28a6c42ff7e7cb1f8486ddebd23f1652630c20a05aab3"
+    },
+    "artifacts/sensor/tcpdump.log": {
+      "bytes": 84,
+      "sha256": "9979d579fe9530d362378d4111b2b559409952dc5596eec782357933ad445ce6"
+    },
+    "artifacts/state.json": {
+      "bytes": 291653,
+      "sha256": "c25859649b4ff2b51f19b1a90b22710989da445efe4eb3a0deeb3be1f1434bd6"
+    },
+    "artifacts/summary.json": {
+      "bytes": 1700,
+      "sha256": "86eed161142fde6b341516be1dec01c32cb2ed5fccba1124c99a68d3312a6197"
+    },
+    "artifacts/synthetic_sessions.jsonl": {
+      "bytes": 1058395,
+      "sha256": "99fd1737c57d3af0625ce6c3fbb376a300fd42fb56668fa63c86804b5094562b"
+    },
+    "artifacts/test_results.txt": {
+      "bytes": 3412,
+      "sha256": "6be4bff4727d41abf18fdf8d7163dbc6d6cb9979c37bcb96f7bda9e52c45a6b9"
+    },
+    "artifacts/versions.json": {
+      "bytes": 195,
+      "sha256": "72836570c396caed50758b5aa35cffbbe6911dc5fd7dce058d8310b84bf8fdd3"
+    },
+    "compose.yaml": {
+      "bytes": 776,
+      "sha256": "438b1846e63736b867b734d6a5acbe01f145dc83d7ad8e75affc00d7dbc68cf6"
+    },
+    "cybersentinel/__init__.py": {
+      "bytes": 69,
+      "sha256": "7f51a9f4dbfa628880bc3d996985a4e9be8b588709be111629a7deafe9534c41"
+    },
+    "cybersentinel/app.py": {
+      "bytes": 4104,
+      "sha256": "a0c5be7246562cf36486e05cccad6a467680043808434a8f7c2b30d9767da639"
+    },
+    "cybersentinel/client.py": {
+      "bytes": 1766,
+      "sha256": "0fba2faeed80f05b49d6c75890276f47072878645a79a547c13bc60f07be2e67"
+    },
+    "cybersentinel/detection.py": {
+      "bytes": 1291,
+      "sha256": "42de536b5d97c21eaccc26dd60c810b86d3374d4a1b2faf45c78f5421f956572"
+    },
+    "cybersentinel/response.py": {
+      "bytes": 691,
+      "sha256": "e85fcb4f7155ccb52585e3f138c2bb74459568f11acd2dfecddbd105e0a441e3"
+    },
+    "cybersentinel/storage.py": {
+      "bytes": 1571,
+      "sha256": "479029fcf7927b5333f6d4da6876a9dbb5781c9038d844e77e2589ed68d4a116"
+    },
+    "dashboard.py": {
+      "bytes": 5652,
+      "sha256": "743cc6b8c6b181e666e17fecef65ff59a657a1fea8086557a972ee5988275173"
+    },
+    "demo.py": {
+      "bytes": 1853,
+      "sha256": "93ff0a27548598ef20fd493fe1094ce8c2b097509efeecd4372b4bf724e5b1cc"
+    },
+    "Dockerfile": {
+      "bytes": 417,
+      "sha256": "03f6e43e3947b287df95bea0341b3d1d896ad09717289204b98adfae107525e5"
+    },
+    "lab/__init__.py": {
+      "bytes": 80,
+      "sha256": "3d800a80d989337db184f0ce7c693b3a7585a0c166c7284f87caa92c4d6812b9"
+    },
+    "lab/control.py": {
+      "bytes": 1201,
+      "sha256": "47961970eb5386afecc205c2a5eb06a5e2e29a5f2558236bcb7994d56666751e"
+    },
+    "lab/engine.py": {
+      "bytes": 7281,
+      "sha256": "859cc8a139ef570f3c767bed11dd30599c8f2e389b5184334fa37f080fc6a023"
+    },
+    "lab/experiments.py": {
+      "bytes": 4144,
+      "sha256": "d4601483a4e94d064b3ac77d920051268ae97359ff03fb5cabfdfdc8df39ec53"
+    },
+    "lab/features.py": {
+      "bytes": 1519,
+      "sha256": "0b1f02e4ff794c468832614cf6899cb473e33121bfd384bc5f06958a2e03ffb3"
+    },
+    "lab/proxy.py": {
+      "bytes": 1268,
+      "sha256": "9877e9d88188058f66fbccfe151860576548102f1001cf52784d64d80bc895ca"
+    },
+    "lab/reporting.py": {
+      "bytes": 9873,
+      "sha256": "29473ffb9f8056621a5126b77c93835f8f3dd4b8a1ffa9ab36a2b911d9900546"
+    },
+    "lab/runtime.py": {
+      "bytes": 1933,
+      "sha256": "2f9731349d124dabe877cad353e1c726d12d8103dfaaffbeb71e08a1677fd54c"
+    },
+    "lab/scenarios.py": {
+      "bytes": 3136,
+      "sha256": "d2c4e0fce75b6fc57d30c6fd771eb13e996e14d0463d3a4c4b8a55ead5af1c31"
+    },
+    "lab/sensor.py": {
+      "bytes": 3845,
+      "sha256": "c9637aaf5e0d514380046f2d82f3d9a103eb718f182dbb438526f24b714befac"
+    },
+    "lab/service.py": {
+      "bytes": 2898,
+      "sha256": "129f063af761c270032887ff7843584bb293636d9c1ed4fc56bd6dffba3ed951"
+    },
+    "lab/target.py": {
+      "bytes": 2687,
+      "sha256": "27ac58438f7318c038c4c5fd26dfe7c627da7d351fb244b93c4b82af8ac44165"
+    },
+    "lab/training.py": {
+      "bytes": 7671,
+      "sha256": "d2fca62e9499c03419a0acc4272b2031eb3f255471cc54cf60972ee0bfbedc01"
+    },
+    "Presentation_CyberSentinel.pptx": {
+      "bytes": 74530,
+      "sha256": "786f5a64992c3a05d58e35943e2bc16f645cb20261a627e491b1978769101426"
+    },
+    "README.md": {
+      "bytes": 8715,
+      "sha256": "019d351be3abcf0641529b111fcefc0dea0a54b9e37e82a5f21787673cafb238"
+    },
+    "requirements-lab.txt": {
+      "bytes": 110,
+      "sha256": "c2b730515c83a942a9a070cbe79648f7bbe8f69c7b39a0769c6811a048dbe642"
+    },
+    "requirements-resolved.txt": {
+      "bytes": 948,
+      "sha256": "aa5d36f81ea22c641ef85a9f790e47a94d54233f30deea95bd05ce4b3f2ed1d5"
+    },
+    "requirements.txt": {
+      "bytes": 13,
+      "sha256": "267e2c6c3a55cf611ef9f26a7eaee92be8667769659b6546fdfe17f40d130384"
+    },
+    "run.py": {
+      "bytes": 698,
+      "sha256": "fc4a20c43e87d82eda98c459cdd65d863a3bd3ca1706eac7ee710940f74926b5"
+    },
+    "simulate.py": {
+      "bytes": 479,
+      "sha256": "272c0b93ab5e33cdb3c27ea71dfe524ba38e9ce18d40388dfc7cc20d66cceb3b"
+    },
+    "Start-Lab.ps1": {
+      "bytes": 1011,
+      "sha256": "33a76d9bcbe907c465af35077b53940b2f8770ae01f041d445c713c5fc47e6a2"
+    },
+    "status.py": {
+      "bytes": 594,
+      "sha256": "6f9e4d3f86908ec9840a42b415205cf7f247dead803e482cd3ceadd62f58e1e0"
+    },
+    "suricata/lab.rules": {
+      "bytes": 733,
+      "sha256": "dfaf130c3fae93d68f9ef55bd42e8da44a0353003eafc0b6e12e28e5288b1172"
+    },
+    "suricata/lab.yaml": {
+      "bytes": 1065,
+      "sha256": "6f041a894bb5505fe15f16309d025d091b9efd2ab42df3bad12ca6be3bfcc2df"
+    },
+    "tests/test_baseline.py": {
+      "bytes": 4366,
+      "sha256": "5683489a7641a7569ee88227005f0cbfc30f7f4383527493f52098aacf5d3ac2"
+    },
+    "tests/test_full_lab.py": {
+      "bytes": 4325,
+      "sha256": "cda2e6841c07a88d2a5c9ed7e6e6c3d84e52aca098fad8f124b8d41b690b465c"
+    }
+  }
+}

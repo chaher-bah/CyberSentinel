@@ -1,0 +1,32 @@
+test_concurrent_attempts_trigger_one_block (test_baseline.BaselineTests.test_concurrent_attempts_trigger_one_block) ... ok
+test_expiry_requires_fresh_failures (test_baseline.BaselineTests.test_expiry_requires_fresh_failures) ... ok
+test_failures_outside_rolling_window_do_not_accumulate (test_baseline.BaselineTests.test_failures_outside_rolling_window_do_not_accumulate) ... ok
+test_headers_cannot_spoof_source_to_bypass_block (test_baseline.BaselineTests.test_headers_cannot_spoof_source_to_bypass_block) ... ok
+test_malformed_json_and_cross_origin_are_rejected (test_baseline.BaselineTests.test_malformed_json_and_cross_origin_are_rejected) ... ok
+test_monitor_alerts_but_does_not_block (test_baseline.BaselineTests.test_monitor_alerts_but_does_not_block) ... ok
+test_passwords_are_not_logged (test_baseline.BaselineTests.test_passwords_are_not_logged) ... ok
+test_simulator_limits_are_enforced_before_network_access (test_baseline.BaselineTests.test_simulator_limits_are_enforced_before_network_access) ... ok
+test_threshold_and_credentials_blocked_after_detection (test_baseline.BaselineTests.test_threshold_and_credentials_blocked_after_detection) ... ok
+/usr/local/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+  prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+/usr/local/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+/usr/local/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+/usr/local/lib/python3.12/site-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+  ParserElement.enablePackrat()
+In /usr/local/lib/python3.12/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+In /usr/local/lib/python3.12/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+test_external_source_rejected_and_forward_header_ignored (test_full_lab.FullLabTests.test_external_source_rejected_and_forward_header_ignored) ... ok
+test_feature_extractor_does_not_use_ground_truth_or_ip (test_full_lab.FullLabTests.test_feature_extractor_does_not_use_ground_truth_or_ip) ... ok
+test_mixed_incident_keeps_all_three_threats (test_full_lab.FullLabTests.test_mixed_incident_keeps_all_three_threats) ... ok
+test_parameterized_sql_protects_even_without_detection (test_full_lab.FullLabTests.test_parameterized_sql_protects_even_without_detection) ... ok
+test_single_syn_does_not_trigger_response (test_full_lab.FullLabTests.test_single_syn_does_not_trigger_response) ... ok
+test_sql_injection_works_only_in_vulnerable_mode (test_full_lab.FullLabTests.test_sql_injection_works_only_in_vulnerable_mode) ... ok
+test_telemetry_does_not_include_password (test_full_lab.FullLabTests.test_telemetry_does_not_include_password) ... ok
+test_training_has_disjoint_campaigns_and_heldout_test (test_full_lab.FullLabTests.test_training_has_disjoint_campaigns_and_heldout_test) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 7.505s
+
+OK

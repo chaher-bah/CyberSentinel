@@ -1,0 +1,60 @@
+%YAML 1.1
+---
+vars:
+  address-groups:
+    HOME_NET: "127.0.0.0/8"
+    EXTERNAL_NET: "any"
+default-rule-path: /app/suricata
+rule-files:
+  - lab.rules
+default-log-dir: /app/artifacts/sensor
+runmode: workers
+max-pending-packets: 1024
+af-packet:
+  - interface: lo
+    threads: 1
+    use-mmap: yes
+    tpacket-v3: yes
+    checksum-checks: no
+stream:
+  memcap: 32mb
+  checksum-validation: no
+  reassembly:
+    memcap: 32mb
+    depth: 1mb
+flow:
+  memcap: 16mb
+  hash-size: 4096
+  prealloc: 1000
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: eve.json
+      types:
+        - alert
+        - http
+        - flow
+        - stats:
+            totals: yes
+            threads: no
+  - fast:
+      enabled: yes
+      filename: fast.log
+logging:
+  default-log-level: notice
+  outputs:
+    - console:
+        enabled: yes
+app-layer:
+  protocols:
+    http:
+      enabled: yes
+      libhtp:
+        default-config:
+          personality: IDS
+          request-body-limit: 16kb
+          response-body-limit: 16kb
+stats:
+  enabled: yes
+  interval: 5
