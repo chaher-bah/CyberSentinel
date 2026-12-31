@@ -21,6 +21,7 @@ services:
     command: ["python", "-m", "lab.proxy"]
     ports:
       - "127.0.0.1:8501:8501"
+      - "127.0.0.1:8502:8502"
     depends_on:
       lab:
         condition: service_healthy

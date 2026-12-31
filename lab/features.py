@@ -28,6 +28,6 @@ def rule_predict(f):
         return "sqli"
     if f["distinct_ports"] >= 8:
         return "port_scan"
-    if f["login_failures"] >= 5:
+    if f["login_failures"] >= 6:
         return "brute_force"
     return "normal"

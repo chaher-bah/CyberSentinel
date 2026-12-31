@@ -13,9 +13,10 @@ LAB_SOURCES = {"127.0.0.2", "127.0.0.3", "127.0.0.4", "127.0.0.5", "127.0.0.6"}
 
 
 class Engine:
-    def __init__(self, output, firewall=True):
+    def __init__(self, output, firewall=True, sources=LAB_SOURCES, model_path=None):
         self.output=Path(output); self.output.mkdir(parents=True,exist_ok=True)
-        self.bundle=joblib.load(self.output/"model.joblib")
+        self.sources=sources
+        self.bundle=joblib.load(model_path or self.output/"model.joblib")
         self.lock=threading.RLock(); self.firewall=firewall
         self.events=[]; self.predictions=[]; self.alerts=[]; self.responses=[]
         self.windows=defaultdict(deque); self.blocks={}; self.network_blocks={}; self.mode="monitor"
@@ -58,7 +59,7 @@ class Engine:
     def observe(self, event):
         with self.lock:
             source=event.get("source")
-            if source not in LAB_SOURCES or event["ts"] < self.epoch: return
+            if source not in self.sources or event["ts"] < self.epoch: return
             event=dict(event,mode=self.mode,stage=self.stage)
             self.events.append(event)
             with (self.output/"live_events.jsonl").open("a") as f: f.write(json.dumps(event)+"\n")

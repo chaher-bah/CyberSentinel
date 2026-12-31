@@ -9,6 +9,7 @@ from pathlib import Path
 
 
 class Sensor:
+    portal = None
     def __init__(self,engine):
         self.engine=engine; self.stop_event=threading.Event(); self.thread=None; self.process=None
         self.directory=engine.output/"sensor"; self.directory.mkdir(exist_ok=True)
@@ -20,7 +21,10 @@ class Sensor:
         if eve.exists(): eve.replace(self.directory/("eve-"+str(int(time.time()))+".json"))
         self.log=(self.directory/"suricata.log").open("w")
         self.capture_log=(self.directory/"tcpdump.log").open("w")
-        self.capture=subprocess.Popen(["tcpdump","-i","lo","-nn","-s","0","-U","-w",str(self.directory/"lab.pcap"),
+        capture_path=self.directory/"lab.pcap"
+        if capture_path.exists() and capture_path.stat().st_size>24:
+            capture_path.replace(self.directory/f"lab-{time.time_ns()}.pcap")
+        self.capture=subprocess.Popen(["tcpdump","-i","lo","-nn","-s","0","-U","-w",str(capture_path),
                                        "tcp and (port 8765 or portrange 8800-8819)"],stdout=self.capture_log,stderr=subprocess.STDOUT)
         self.process=subprocess.Popen(["suricata","-c","/app/suricata/lab.yaml","-i","lo","-k","none","--runmode","workers","-l",str(self.directory)],stdout=self.log,stderr=subprocess.STDOUT)
         deadline=time.time()+20
@@ -50,8 +54,9 @@ class Sensor:
                 key=(sid,event.get("flow_id"),event["timestamp"])
                 if key in self.seen: continue
                 self.seen.add(key)
-                self.engine.last_sensor_event=time.time()
-                self.engine.observe(dict(ts=ts,source=source,sensor="suricata",kind="syn" if sid==1000001 else "sensor_alert",
+                engine=self.portal if self.portal and source in self.portal.sources else self.engine
+                engine.last_sensor_event=time.time()
+                engine.observe(dict(ts=ts,source=source,sensor="suricata",kind="syn" if sid==1000001 else "sensor_alert",
                                          port=event.get("dest_port",0),signature=event["alert"]["signature"],sid=sid,
                                          flow_id=event.get("flow_id")))
 

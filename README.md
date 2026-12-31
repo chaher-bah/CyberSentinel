@@ -11,11 +11,15 @@ docker compose up --build -d
 docker compose ps
 ```
 
-Ouvrir **http://127.0.0.1:8501**. Le premier build télécharge les dépendances. Au démarrage, le laboratoire entraîne les modèles, démarre Suricata et exécute trois répétitions de chaque scénario avant et après protection. Attendre le message vert de fin ; les essais prennent quelques minutes.
+Ouvrir [CyberSentinel](http://127.0.0.1:8501) et [CampusDocs](http://127.0.0.1:8502) dans deux onglets. Le démarrage entraîne le modèle et démarre Suricata. Les essais précédents restent disponibles et aucune campagne ne se lance automatiquement.
 
-```powershell
-docker compose exec -T lab python -m lab.control wait
-```
+## Démonstration en deux onglets
+
+1. Dans CampusDocs, utiliser le compte fictif **etudiant** et le mot de passe **Campus20!**. Rechercher **Python**, lire la fiche, puis choisir **Tout voir**.
+2. Sur **Notes du jury**, cliquer sur **Vérifier l’accès**. Le serveur renvoie HTTP 403 en raison du rôle étudiant. Un refus d’autorisation ne constitue pas à lui seul une détection d’attaque.
+3. Dans **CampusDocs · En direct**, vérifier les actions et ouvrir le journal pour voir les événements Suricata. La vue se rafraîchit toutes les deux secondes. Les recherches sont journalisées. Tous les navigateurs partagent le relais local 127.0.0.7 et donc le même blocage temporaire. Les journaux du portail sont dans `artifacts/campusdocs`.
+4. Dans **Expériences**, sélectionner un scénario et un essai. **Relancer la détection sur la sélection** traite les événements des deux modes avec le modèle actuel et les règles. **Tous** traite les quatre scénarios de cet essai. Les résultats HTTP et les mesures de protection sont historiques.
+5. Conserver ensemble `artifacts/experiments.json` et `artifacts/live_events.jsonl`. La relecture associe les événements à leur essai par le champ `stage`. Elle ne contacte aucune cible et ne modifie aucun blocage.
 
 ## Comprendre les sorties
 
@@ -42,7 +46,7 @@ docker compose logs --tail 80
 docker compose down
 ```
 
-Le bouton Relancer les expériences fait la même chose. Une seule évaluation peut fonctionner à la fois. Les résultats résument la dernière évaluation terminée ; les événements de la session peuvent inclure plusieurs évaluations identifiées par stage. Start-Lab.ps1 fournit aussi start/status/evaluate/wait/test/stop si votre configuration autorise les scripts ; les commandes Docker suffisent sans changer de politique PowerShell.
+Une seule évaluation peut fonctionner à la fois. Les résultats résument la dernière évaluation terminée ; les événements de la session peuvent inclure plusieurs évaluations identifiées par stage. Start-Lab.ps1 fournit aussi start/status/evaluate/wait/test/stop si votre configuration autorise les scripts ; les commandes Docker suffisent sans changer de politique PowerShell.
 
 ## Architecture
 
@@ -62,7 +66,7 @@ Simulations Python → cible Flask / vingt ports TCP
                      fichiers de preuves → Streamlit
 ```
 
-La chaîne expérimentale fonctionne dans un conteneur Linux sur un réseau Docker interne. Un second conteneur, sans droits réseau supplémentaires, relaie uniquement Streamlit vers Windows (destination fixe lab:8501). Seul Streamlit est publié sur 127.0.0.1:8501 de Windows ; la cible vulnérable n'est pas publiée. Les simulations utilisent des destinations fixes et des données fictives. NET_RAW permet la capture ; NET_ADMIN permet le filtrage dans ce conteneur. Le pare-feu Windows n'est pas modifié.
+La chaîne expérimentale fonctionne dans un conteneur Linux sur un réseau Docker interne. Un second conteneur, sans droits réseau supplémentaires, relaie Streamlit et CampusDocs sur les ports locaux 8501 et 8502 de Windows. La cible expérimentale reste interne. Les simulations utilisent des destinations fixes et des données fictives. NET_RAW permet la capture ; NET_ADMIN permet le filtrage dans ce conteneur. Le pare-feu Windows n'est pas modifié.
 
 Python normalise les données, applique le modèle et des règles de confirmation, regroupe les alertes par source et étape expérimentale, puis déclenche une réponse. La protection est hybride : on ne peut pas attribuer son efficacité à l'IA seule.
 
@@ -108,12 +112,12 @@ Les premières connexions d'un scan peuvent réussir avant la réponse. Les règ
 
 ## Démonstration de soutenance (8–10 minutes)
 
-Présenter l'architecture ; lancer une évaluation ; montrer SQLi et force brute avant/après ; comparer les ports accessibles ; ouvrir une preuve Suricata et l'incident 127.0.0.6 ; expliquer les variables et le modèle ; conclure avec les limites. Chaque membre doit expliquer simulations, modèle, règles et résultats.
+Présenter l'architecture et les actions en direct dans CampusDocs, puis montrer SQLi et force brute avant/après ; comparer les ports accessibles ; ouvrir une preuve Suricata et l'incident 127.0.0.6 ; expliquer les variables et le modèle ; conclure avec les limites. Chaque membre doit expliquer simulations, modèle, règles et résultats.
 
 ## Dépannage
 
 - Docker inaccessible : ouvrir Docker Desktop et vérifier docker info.
-- Port 8501 occupé : utiliser par exemple 127.0.0.1:8502:8501 dans Compose, puis ouvrir le port 8502.
+- Vérifier que les ports 8501 et 8502 sont disponibles avant le démarrage.
 - Message rouge : lire docker compose logs --tail 100 et artifacts/sensor/suricata.log.
 - Avertissement ioctl sur lo : certaines fonctions de carte physique ne concernent pas le loopback ; vérifier que Suricata est running et que les événements arrivent.
 - Après modification du code : docker compose up --build -d reconstruit et relance le laboratoire.

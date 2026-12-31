@@ -2,11 +2,16 @@
 import asyncio
 
 
-async def relay(reader, writer):
+async def relay(reader, writer, portal=False):
     upstream = None
     tasks = []
     try:
-        remote, upstream = await asyncio.wait_for(asyncio.open_connection("lab", 8501), 5)
+        port = writer.get_extra_info("sockname")[1]
+        if portal:
+            connect = asyncio.open_connection("127.0.0.1", 8767, local_addr=("127.0.0.7", 0))
+        else:
+            connect = asyncio.open_connection("lab", port)
+        remote, upstream = await asyncio.wait_for(connect, 5)
 
         async def copy(source, destination):
             while data := await source.read(65536):
@@ -31,10 +36,15 @@ async def relay(reader, writer):
                     pass
 
 
-async def main():
-    server = await asyncio.start_server(relay, "0.0.0.0", 8501)
+async def serve(port, portal=False):
+    from functools import partial
+    server = await asyncio.start_server(partial(relay, portal=portal), "0.0.0.0", port)
     async with server:
         await server.serve_forever()
+
+
+async def main():
+    await asyncio.gather(serve(8501), serve(8502))
 
 
 if __name__ == "__main__":
